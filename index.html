@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WashLoop – Car Wash Credits for Winnipeg</title>
+  <style>
+    :root {
+      --bg: #050816;
+      --card: #0f172a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --radius: 14px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #020617 0, #020617 40%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #38bdf8, #0ea5e9 40%, #0369a1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #0b1120;
+      font-size: 18px;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.75);
+    }
+
+    .logo-text-title {
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-text-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--muted);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .btn-outline {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 13px;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .btn-outline span.icon {
+      font-size: 16px;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 32px;
+      margin-top: 24px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 860px) {
+      header {
+        border-radius: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 40px);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .headline-accent {
+      background: linear-gradient(120deg, #38bdf8, #22c55e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 480px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 20px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      border: none;
+      color: #0b1120;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 35px rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-secondary {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .hero-note b {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, #0b1120 0, #020617 45%, #000 100%);
+      border-radius: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.14), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.25);
+    }
+
+    .phone-frame {
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 10px;
+      margin-top: 10px;
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .phone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .phone-body {
+      border-radius: 16px;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 60%);
+      border: 1px solid rgba(30, 64, 175, 0.6);
+      padding: 10px;
+    }
+
+    .phone-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 8px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .phone-row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .phone-row-title {
+      font-size: 13px;
+    }
+
+    .phone-row-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .phone-row-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .phone-price {
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .phone-price strong {
+      font-size: 14px;
+    }
+
+    .phone-footer {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .steps {
+      margin-top: 28px;
+    }
+
+    .steps-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .step {
+      border-radius: 14px;
+      padding: 10px 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px dashed rgba(148, 163, 184, 0.4);
+    }
+
+    .step-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    .step-title {
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .step-text {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .section {
+      margin-top: 40px;
+    }
+
+    .section h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .section p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 780px;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .info-card {
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 14px;
+      font-size: 13px;
+    }
+
+    .info-card h3 {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+    }
+
+    .info-card li {
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .contact-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(8, 47, 73, 0.45);
+      font-size: 13px;
+    }
+
+    .contact-box strong {
+      color: #e5e7eb;
+    }
+
+    /* Cash flow diagram */
+    .flow-section {
+      margin-top: 28px;
+    }
+
+    .flow-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .flow-diagram {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .flow-node {
+      min-width: 140px;
+      flex: 0 0 auto;
+      padding: 10px 10px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .flow-node-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .flow-node-body {
+      color: var(--muted);
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    @media (max-width: 720px) {
+      .flow-diagram {
+        flex-direction: column;
+      }
+      .flow-arrow {
+        transform: rotate(90deg);
+      }
+    }
+
+    footer {
+      margin-top: 40px;
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      padding-top: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo-wrap">
+        <div class="logo-circle">W</div>
+        <div>
+          <div class="logo-text-title">WashLoop</div>
+          <div class="logo-text-sub">Car Wash Credits for Winnipeg</div>
+        </div>
+      </div>
+      <div class="nav-cta">
+        <div class="badge">Winnipeg • Independent car washes</div>
+        <button class="btn-outline" onclick="document.getElementById('partner').scrollIntoView({behavior:'smooth'})">
+          <span class="icon">📩</span>
+          Partner with us
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Left: copy -->
+      <section>
+        <h1>
+          One app for <span class="headline-accent">independent car washes</span> in Winnipeg.
+        </h1>
+        <p class="hero-sub">
+          Drivers buy credits once, get a discount on every wash, and can use them at multiple independent car washes in Winnipeg. You get prepaid customers & monthly payouts – no hardware changes, no subscription fees.
+        </p>
+
+        <div class="hero-tags">
+          <div class="tag">For independent car washes</div>
+          <div class="tag">Credits & future memberships</div>
+          <div class="tag">Built in Winnipeg</div>
+        </div>
+
+        <div class="hero-cta-row">
+          <button class="btn-primary" onclick="document.getElementById('partner').scrollIntoView({behavior:'smooth'})">
+            Become a partner
+            <span>→</span>
+          </button>
+          <button class="btn-secondary" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">
+            See how it works
+          </button>
+        </div>
+
+        <div class="steps">
+          <div class="steps-title" id="how-it-works">How WashLoop works</div>
+          <div class="steps-grid">
+            <div class="step">
+              <div class="step-kicker">Step 1</div>
+              <div class="step-title">Drivers buy credits in the app</div>
+              <div class="step-text">
+                They purchase wash credits through the app (card/Apple Pay/Google Pay). Credits map to your real wash prices.
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-kicker">Step 2</div>
+              <div class="step-title">They choose your wash</div>
+              <div class="step-text">
+                Your Bronze / Silver / Gold packages appear in the app with a small discount vs your posted board price.
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-kicker">Step 3</div>
+              <div class="step-title">You redeem with one code</div>
+              <div class="step-text">
+                Customer shows a QR or 4-digit code. Your staff confirms it on a simple web dashboard and washes the car like normal.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cash flow diagram -->
+<div class="flow-section">
+  <div class="flow-title">How payments work</div>
+
+  <div style="display:flex; flex-direction:column; gap:12px; margin-top:12px;">
+
+    <div class="flow-node">
+      <div class="flow-node-title">1. Driver pays in the app</div>
+      <div class="flow-node-body">
+        Buys credits securely using card, Apple Pay or Google Pay.
+      </div>
+    </div>
+
+    <div style="text-align:center; font-size:18px; color:var(--muted);">↓</div>
+
+    <div class="flow-node">
+      <div class="flow-node-title">2. WashLoop tracks redemptions</div>
+      <div class="flow-node-body">
+        Every QR/code redemption is logged automatically in your dashboard.
+      </div>
+    </div>
+
+    <div style="text-align:center; font-size:18px; color:var(--muted);">↓</div>
+
+    <div class="flow-node">
+      <div class="flow-node-title">3. Monthly payout to you</div>
+      <div class="flow-node-body">
+        You receive a clear report and payout for all completed washes.
+      </div>
+    </div>
+
+  </div>
+</div>
+      </section>
+
+      <!-- Right: mock "app" / pricing -->
+      <aside class="card">
+        <div class="card-inner">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            Example view inside WashLoop
+          </div>
+          <div style="font-size:14px; margin-bottom:6px; font-weight:500;">
+            Packages
+          </div>
+
+          <div class="phone-frame">
+            <div class="phone-top">
+              <span>WashLoop</span>
+              <span>Driver view</span>
+            </div>
+            <div class="phone-body">
+              <div style="font-size:11px; color:var(--muted); margin-bottom:6px;">
+                Winnipeg • Example partner
+              </div>
+
+              <div class="phone-row">
+                <div class="phone-row-main">
+                  <div class="phone-row-title">Bronze Wash</div>
+                  <div class="phone-row-sub">Board: $14 • App: ~17% off</div>
+                </div>
+                <div class="phone-price">
+                  <strong>14</strong> credits<br/>
+                  <span>≈ $11.55</span>
+                </div>
+              </div>
+
+              <div class="phone-row">
+                <div class="phone-row-main">
+                  <div class="phone-row-title">Silver Wash</div>
+                  <div class="phone-row-sub">Board: $16 • App: ~17% off</div>
+                </div>
+                <div class="phone-price">
+                  <strong>16</strong> credits<br/>
+                  <span>≈ $13.20</span>
+                </div>
+              </div>
+
+              <div class="phone-row">
+                <div class="phone-row-main">
+                  <div class="phone-row-title">Gold Wash</div>
+                  <div class="phone-row-sub">Board: $18 • App: ~17% off</div>
+                </div>
+                <div class="phone-price">
+                  <strong>18</strong> credits<br/>
+                  <span>≈ $14.85</span>
+                </div>
+              </div>
+
+            <div class="phone-footer">
+              <div>
+                Instant redemption • Seamless checkout
+              </div>
+            </div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+    </main>
+
+    <section class="section" id="partner">
+      <h2>For independent car wash owners</h2>
+      <p>
+        WashLoop partners with independent car washes in Winnipeg. We bring you drivers who pay through the app, get a small discount, and are nudged to come back regularly.
+      </p>
+      <p>
+        You keep control of your prices and service. We handle credits, payments and customer support, and send you a clear monthly payout and report.
+      </p>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>What we provide</h3>
+          <ul>
+            <li>Mobile app for drivers (credits & future memberships)</li>
+            <li>Simple web dashboard for your staff to redeem codes</li>
+            <li>Marketing to drivers in Winnipeg</li>
+            <li>Monthly payout & report of all WashLoop visits</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>What we ask from you</h3>
+          <ul>
+            <li>Staff acceptance of QR/code at checkout (takes seconds)</li>
+            <li>Permission to place small in-store signage for WashLoop</li>
+            <li>Honest feedback so we can improve the system</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="contact-box">
+        <p>
+          <strong>Interested in partnering with WashLoop?</strong><br/>
+          Email: <a href="mailto:youremail@example.com">youremail@example.com</a><br/>
+          Phone: <a href="tel:+1XXXXXXXXXX">+1 (XXX) XXX-XXXX</a><br/>
+        </p>
+        <p>
+          We can visit your wash in Winnipeg, walk you through the setup, and adjust the example numbers to match your real packages.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> WashLoop. All rights reserved.</div>
+      <div>Built in Winnipeg, Canada.</div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
